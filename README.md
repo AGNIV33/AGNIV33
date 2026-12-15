@@ -1,30 +1,36 @@
 <p align="center">
-  <a href="https://agniv33.github.io/AgnivPortfolio">
-    <img src="./profile-v2.jpg" width="100%" alt="Agniv Sarkar – Full-Stack Developer | AI Enthusiast"/>
-  </a>
+  <img src="assets/hero.svg" width="100%" alt="Agniv Sarkar. Full-stack developer / Java developer / building AI tools.">
 </p>
 
 <p align="center">
-  <a href="https://agniv33.github.io/AgnivPortfolio"><img src="https://img.shields.io/badge/View_Portfolio-1D4D35?style=for-the-badge&logo=googlechrome&logoColor=white" alt="Portfolio"/></a>
-  <a href="https://linkedin.com/in/agniv-sarkar-459786146"><img src="https://img.shields.io/badge/LinkedIn-0A66C2?style=for-the-badge&logo=linkedin&logoColor=white" alt="LinkedIn"/></a>
-  <a href="mailto:agniv333@gmail.com"><img src="https://img.shields.io/badge/Email-C0823F?style=for-the-badge&logo=gmail&logoColor=white" alt="Email"/></a>
+  <img src="assets/about.svg" width="100%" alt="I build efficient, scalable, user-friendly apps. Top 10 at the DevSummit All India Hackathon. Learning PyTorch, TensorFlow, LLMs and RAG. Full-stack and Java developer. I&#x27;ve interned at Conscious Creations (TourIQ pricing engine, AICP chatbot builder) and Diginique Techlabs, where I cut page load time by 50%. Lately I build AI desktop assistants and tools. Right now: building AI assistants and learning LLMs + RAG.">
 </p>
-
-<h2 align="center">📊 GitHub Activity</h2>
 
 <p align="center">
-  <img src="./metrics.svg" width="100%" alt="GitHub metrics"/>
+  <a href="https://agniv33.github.io/AgnivPortfolio"><img src="assets/link-1.svg" width="32%" alt="Portfolio agniv33.github.io"></a>
+  <a href="https://linkedin.com/in/agniv-sarkar-459786146"><img src="assets/link-2.svg" width="32%" alt="LinkedIn in/agniv-sarkar"></a>
+  <a href="https://github.com/AGNIV33"><img src="assets/link-3.svg" width="32%" alt="GitHub @AGNIV33"></a>
 </p>
 
-<details>
-<summary><b>📄 Text version (for quick reading)</b></summary>
+<p align="center">
+  <img src="assets/header-work.svg" width="100%" alt="Featured work">
+</p>
 
-**Agniv Sarkar** · Full-Stack Developer · Jaipur, India
+<p align="center">
+  <a href="https://github.com/AGNIV33/Hidden-AI-Assistant"><img src="assets/project-1.svg" width="49%" alt="Hidden-AI-Assistant: Peek AI: a floating Windows AI assistant that stays hidden when you share your screen."></a>
+  <a href="https://github.com/AGNIV33/Friday-AI-Assistant"><img src="assets/project-2.svg" width="49%" alt="Friday-AI-Assistant: Voice-to-voice desktop assistant on Gemini Live that acts on your PC."></a>
+  <a href="https://github.com/AGNIV33/WEB_SCRAPPER-AI"><img src="assets/project-3.svg" width="49%" alt="WEB_SCRAPPER-AI: Paste a link, get a dashboard of a site&#x27;s design, speed, SEO and security."></a>
+  <a href="https://github.com/AGNIV33/VISION-AI-GESTURE-SYSTEM"><img src="assets/project-4.svg" width="49%" alt="VISION-AI-GESTURE-SYSTEM: Control your Windows PC with hand gestures using a normal webcam."></a>
+</p>
 
-- **Experience:** Full Stack Developer Intern @ Conscious Creations (TourIQ pricing engine, AICP chatbot builder) · Business Analyst Intern (Remington) · Google Student Ambassador · Full Stack Intern @ Diginique Techlabs (cut page load time by 50%)
-- **Projects:** UNICARE (AI diagnostic platform) · FRIDAY AI (desktop assistant, React + Electron) · Real-Time Chat (React + Socket.io)
-- **Skills:** Python, JavaScript, SQL, React, Node.js, Express, MongoDB, MySQL, Docker, Kubernetes · Learning PyTorch, TensorFlow, LLMs, RAG
-- **Education:** B.Tech CSE, Jagannath University (2022–2026) · CGPA 7.98
-- **Achievements:** Top 10 in DevSummit All India Hackathon · Champion Tier, Google Cloud Arcade Facilitator Program
+<p align="center">
+  <img src="assets/tools.svg" width="100%" alt="Tools I use: py, js, ts, java, kotlin, rust, html, css, react, nextjs, electron, nodejs, express, postgres, mongodb, mysql, supabase, firebase, pytorch, tensorflow, sklearn, opencv, git, github, githubactions, docker, kubernetes, gcp">
+</p>
 
-</details>
+<p align="center">
+  <img src="profile/city-3d.svg" width="100%" alt="AGNIV33's last 12 months of contributions as an animated 3D city, one building per day, with commits, pull requests, stars, forks, repos, best streak and top languages. Updated daily.">
+</p>
+
+<p align="center">
+  <img src="profile/battle.svg" width="100%" alt="Space battle: a starfighter blasts every empty day of AGNIV33's contribution graph while every day with contributions holds as a shield. Updated daily.">
+</p>

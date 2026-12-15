@@ -1,0 +1,100 @@
+{
+  "username": "AGNIV33",
+  "name": "Agniv Sarkar",
+  "accent": "#f0a04b",
+  "roles": [
+    "Full-stack developer",
+    "Java developer",
+    "building AI tools"
+  ],
+  "chips": [
+    "Kolkata, India",
+    "B.Tech CSE '26"
+  ],
+  "headlines": [
+    "I build efficient, scalable, user-friendly apps.",
+    "Top 10 at the DevSummit All India Hackathon.",
+    "Learning PyTorch, TensorFlow, LLMs and RAG."
+  ],
+  "about": "Full-stack and Java developer. I've interned at Conscious Creations (TourIQ pricing engine, AICP chatbot builder) and Diginique Techlabs, where I cut page load time by 50%. Lately I build AI desktop assistants and tools.",
+  "now": "building AI assistants and learning LLMs + RAG.",
+  "links": [
+    {
+      "kind": "website",
+      "label": "Portfolio",
+      "handle": "agniv33.github.io",
+      "url": "https://agniv33.github.io/AgnivPortfolio"
+    },
+    {
+      "kind": "linkedin",
+      "label": "LinkedIn",
+      "handle": "in/agniv-sarkar",
+      "url": "https://linkedin.com/in/agniv-sarkar-459786146"
+    },
+    {
+      "kind": "github",
+      "label": "GitHub",
+      "handle": "@AGNIV33",
+      "url": "https://github.com/AGNIV33"
+    }
+  ],
+  "work_subtitle": "things I built",
+  "projects": [
+    {
+      "repo": "Hidden-AI-Assistant",
+      "description": "Peek AI: a floating Windows AI assistant that stays hidden when you share your screen.",
+      "language": "Rust",
+      "language_color": "#dea584"
+    },
+    {
+      "repo": "Friday-AI-Assistant",
+      "description": "Voice-to-voice desktop assistant on Gemini Live that acts on your PC.",
+      "language": "TypeScript",
+      "language_color": "#3178c6"
+    },
+    {
+      "repo": "WEB_SCRAPPER-AI",
+      "description": "Paste a link, get a dashboard of a site's design, speed, SEO and security.",
+      "language": "TypeScript",
+      "language_color": "#3178c6"
+    },
+    {
+      "repo": "VISION-AI-GESTURE-SYSTEM",
+      "description": "Control your Windows PC with hand gestures using a normal webcam.",
+      "language": "Python",
+      "language_color": "#3572A5"
+    }
+  ],
+  "tools": [
+    "py",
+    "js",
+    "ts",
+    "java",
+    "kotlin",
+    "rust",
+    "html",
+    "css",
+    "react",
+    "nextjs",
+    "electron",
+    "nodejs",
+    "express",
+    "postgres",
+    "mongodb",
+    "mysql",
+    "supabase",
+    "firebase",
+    "pytorch",
+    "tensorflow",
+    "sklearn",
+    "opencv",
+    "git",
+    "github",
+    "githubactions",
+    "docker",
+    "kubernetes",
+    "gcp"
+  ],
+  "avatar": "assets/avatar.jpg",
+  "fish_cells": "#39d353"
+}
