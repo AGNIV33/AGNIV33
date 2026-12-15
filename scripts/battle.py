@@ -129,26 +129,24 @@ def render(weeks, total, A):
          f'<g clip-path="url(#panel)"><rect width="{W}" height="{H}" fill="url(#space)"/>']
 
     # nebulae and a ringed planet far away
-    o.append(f'<ellipse cx="{W * .18:.0f}" cy="{H * .75:.0f}" rx="150" ry="60" fill="#6a2c8f" opacity=".35" filter="url(#blur)"/>'
-             f'<ellipse cx="{W * .62:.0f}" cy="{H * .3:.0f}" rx="170" ry="55" fill="#1a6a8f" opacity=".28" filter="url(#blur)"/>')
+    o.append('<defs><radialGradient id="neb1"><stop offset="0" stop-color="#6a2c8f" stop-opacity=".42"/><stop offset="1" stop-color="#6a2c8f" stop-opacity="0"/></radialGradient>'
+             '<radialGradient id="neb2"><stop offset="0" stop-color="#1a6a8f" stop-opacity=".34"/><stop offset="1" stop-color="#1a6a8f" stop-opacity="0"/></radialGradient></defs>'
+             f'<ellipse cx="{W * .18:.0f}" cy="{H * .75:.0f}" rx="230" ry="110" fill="url(#neb1)"/>'
+             f'<ellipse cx="{W * .62:.0f}" cy="{H * .3:.0f}" rx="250" ry="100" fill="url(#neb2)"/>')
     px, py = W - 24, SY - 14
     o.append(f'<g opacity=".85"><circle cx="{px}" cy="{py}" r="58" fill="url(#planet)"/>'
              f'<ellipse cx="{px}" cy="{py}" rx="96" ry="14" fill="none" stroke="#a99cff" stroke-opacity=".35" stroke-width="5" transform="rotate(-14 {px} {py})"/></g>')
 
     # twinkling stars, and streaks rushing past (the fighter is flying forward)
-    for _ in range(90):
+    for _ in range(55):
         x, y, r = rnd.uniform(0, W), rnd.uniform(0, H), rnd.choice((.5, .7, .9, 1.2))
         d = rnd.uniform(1.5, 4.5)
         o.append(f'<circle cx="{x:.0f}" cy="{y:.0f}" r="{r}" fill="#ffffff" opacity=".7">'
                  f'<animate attributeName="opacity" values=".8;.2;.8" dur="{d:.1f}s" begin="{rnd.uniform(0, 3):.1f}s" repeatCount="indefinite"/></circle>')
-    for i in range(16):
+    for i in range(10):
         x, d = rnd.uniform(10, W - 10), rnd.uniform(1.2, 2.6)
         o.append(f'<line x1="{x:.0f}" y1="-30" x2="{x:.0f}" y2="-12" stroke="#cfe3ff" stroke-opacity=".45" stroke-width="1">'
                  f'<animateTransform attributeName="transform" type="translate" values="0 0;0 {H + 60}" dur="{d:.1f}s" begin="{i * .37:.2f}s" repeatCount="indefinite"/></line>')
-
-    # the battle layer shakes very slightly, like a ship's hull under fire; the stars stay still
-    o.append('<g><animateTransform attributeName="transform" type="translate" '
-             'values="0 0;.5 -.35;-.4 .3;.35 .45;-.5 -.25;.25 -.45;-.3 .35;0 0" dur=".55s" repeatCount="indefinite"/>')
 
     # the floor plane under the grid, receding to the far edge, with a soft horizon glow
     pad = 10
@@ -156,7 +154,7 @@ def render(weeks, total, A):
     tl, tr = cx(0, 0) - S / 2 * sc[0] - pad * sc[0], cx(n - 1, 0) + S / 2 * sc[0] + pad * sc[0]
     top, bot = cy(0) - S / 2 * sc[0] - pad * .8, cy(6) + S / 2 + pad
     o.append(f'<polygon points="{tl:.1f},{top:.1f} {tr:.1f},{top:.1f} {br:.1f},{bot:.1f} {bl:.1f},{bot:.1f}" fill="url(#floor)" stroke="#8fa0ff" stroke-opacity=".18"/>'
-             f'<line x1="{tl:.1f}" y1="{top:.1f}" x2="{tr:.1f}" y2="{top:.1f}" stroke="#9fb4ff" stroke-opacity=".45" stroke-width="1.2" filter="url(#glow)"/>')
+             f'<line x1="{tl:.1f}" y1="{top:.1f}" x2="{tr:.1f}" y2="{top:.1f}" stroke="#9fb4ff" stroke-opacity=".45" stroke-width="1.2"/>')
 
     def block(c, r, top_fill, side_fill, depth, extra="", inner=""):
         s = sc[r]
@@ -168,8 +166,19 @@ def render(weeks, total, A):
                 f'<rect x="{x:.1f}" y="{y:.1f}" width="{w:.1f}" height="{w:.1f}" rx="{2.5 * s:.1f}" fill="url(#gloss)"/>')
 
     # empty grid boxes: a raised 3D tile under every enemy; they stay after the enemy is destroyed
+    # (one patterned rect instead of ~1,000 shapes: GitHub shows the panel as an image, and the browser
+    #  redraws the whole image every frame, so fewer shapes = smoother animation)
+    o.append(f'<defs><pattern id="tile" x="{GX}" y="{GY}" width="{P}" height="{P}" patternUnits="userSpaceOnUse">'
+             f'<rect y="2.4" width="{S}" height="{S}" rx="2.5" fill="#05071a"/>'
+             f'<rect width="{S}" height="{S}" rx="2.5" fill="#1b2350" stroke="#ffffff" stroke-opacity=".12" stroke-width=".6"/>'
+             f'<rect width="{S}" height="{S}" rx="2.5" fill="url(#gloss)"/></pattern></defs>')
+    full = [c for c in range(n) if len(weeks[c]["contributionDays"]) == 7]
+    c0, c1 = (min(full), max(full)) if full else (0, -1)
+    if c1 >= c0:
+        o.append(f'<rect x="{GX + c0 * P}" y="{GY}" width="{(c1 - c0 + 1) * P - (P - S)}" height="{7 * P - (P - S) + 3}" fill="url(#tile)"/>')
     for c, r in empty:
-        o.append(block(c, r, "#1b2350", "#05071a", 2.4, ' stroke="#ffffff" stroke-opacity=".12" stroke-width=".6"'))
+        if not c0 <= c <= c1:
+            o.append(block(c, r, "#1b2350", "#05071a", 2.4, ' stroke="#ffffff" stroke-opacity=".12" stroke-width=".6"'))
 
     def darker(hexc, t=.45):
         a = [int(hexc[i:i + 2], 16) for i in (1, 3, 5)]
@@ -180,7 +189,9 @@ def render(weeks, total, A):
         if cnt:
             col = CELLS[level(cnt)]
             anim = f'<animate attributeName="stroke-opacity" values=".15;.8;.15" dur="2.2s" begin="{(c % 9) * .2:.1f}s" repeatCount="indefinite"/>'
-            o.append('<g filter="url(#glow)">' + block(c, r, col, darker(col), 3.6, ' stroke="#d6ffe0" stroke-opacity=".5" stroke-width=".8"', anim) + '</g>')
+            w = S * sc[r] + 6
+            halo = f'<rect x="{cx(c, r) - w / 2:.1f}" y="{cy(r) - w / 2:.1f}" width="{w:.1f}" height="{w + 3:.1f}" rx="5" fill="{col}" opacity=".22"/>'
+            o.append(halo + block(c, r, col, darker(col), 3.6, ' stroke="#d6ffe0" stroke-opacity=".5" stroke-width=".8"', anim))
 
     # enemies, hero bolts and explosions
     by_col = {}
@@ -193,28 +204,38 @@ def render(weeks, total, A):
             fire = t_col + j * (COL_TIME / max(len(rows), 1)) * .9
             hit = fire + BOLT_TIME * (SY - 18 - cy(r)) / (SY - GY) + .02
             kills[(c, r)] = (fire / T, hit / T)
+    o.append('<defs><g id="en"><ellipse cy="5.5" rx="5" ry="1.5" fill="#000" opacity=".55"/><g><animateTransform attributeName="transform" type="translate" values="0 0;0 -1.3;0 0" dur="1.6s" '
+             'repeatCount="indefinite" calcMode="spline" keySplines=".42 0 .58 1;.42 0 .58 1"/>' + enemy_shape() + '</g></g>'
+             '<radialGradient id="boom"><stop offset="0" stop-color="#ffffff"/><stop offset=".3" stop-color="#ffe29a"/>'
+             f'<stop offset=".62" stop-color="{A}" stop-opacity=".75"/><stop offset=".82" stop-color="{A}" stop-opacity=".25"/>'
+             f'<stop offset=".92" stop-color="{A}" stop-opacity=".9"/><stop offset="1" stop-color="{A}" stop-opacity="0"/></radialGradient>'
+             '<g id="bolt"><rect x="-3" y="-1" width="6" height="15" rx="3" fill="url(#hb)" opacity=".35"/><rect x="-1.1" y="0" width="2.2" height="12" rx="1.1" fill="url(#hb)"/></g></defs>')
+    # Few timed animations = smooth. The whole fleet sits in one group, and a single clip removes it
+    # column by column as the fighter passes (one animation instead of one per enemy).
+    col_done = {}
     for (c, r), (kf, kh) in kills.items():
-        x, y, k = cx(c, r), cy(r), sc[r]
+        col_done[c] = max(col_done.get(c, 0), kh)
+    steps = sorted(col_done.items())
+    left = GX - 12
+    edges = [left] + [GX + c * P + S + 1 for c, _ in steps] + [left, left]
+    times = [0] + [t for _, t in steps] + [respawn_at, 1]
+    o.append(f'<defs><clipPath id="alive"><rect x="{left}" y="0" width="{W + 40}" height="{H}">'
+             f'<animate attributeName="x" values="{";".join(f"{e:.1f}" for e in edges)}" keyTimes="{kt(*times)}" '
+             f'dur="{T:.2f}s" repeatCount="indefinite" calcMode="discrete"/></rect></clipPath></defs>')
+    o.append('<g clip-path="url(#alive)">' + "".join(
+        f'<use href="#en" transform="translate({cx(c, r):.1f} {cy(r):.1f}) scale({sc[r]:.3f})"/>' for (c, r) in kills) + '</g>')
+    # the action (fighter, lasers, explosions) shakes very slightly, like a hull under fire;
+    # the board, the fleet and the stars stay still, so the frame stays cheap to draw
+    o.append('<g><animateTransform attributeName="transform" type="translate" '
+             'values="0 0;.45 -.3;-.35 .3;.3 .4;-.45 -.2;.2 -.4;-.3 .3;0 0" dur=".9s" repeatCount="indefinite" calcMode="spline" keySplines=".42 0 .58 1;.42 0 .58 1;.42 0 .58 1;.42 0 .58 1;.42 0 .58 1;.42 0 .58 1;.42 0 .58 1"/>')
+
+    for (c, r), (kf, kh) in kills.items():
+        x, y = cx(c, r), cy(r)
         boom_end = kh + .5 / T
-        back = respawn_at + (c / n) * .05
-        o.append(f'<g transform="translate({x:.1f} {y:.1f}) scale({k:.3f})">'
-                 f'<ellipse cy="5.5" rx="5" ry="1.5" fill="#000" opacity=".55"/>'
-                 f'<g><animateTransform attributeName="transform" type="translate" values="0 0;0 -1.3;0 0" dur="{1.4 + (c * 7 + r) % 5 * .15:.2f}s" begin="{(c * 3 + r) % 7 * .2:.1f}s" repeatCount="indefinite"/>{enemy_shape()}</g>'
-                 f'<animate attributeName="opacity" values="0;1;1;0;0;1;1" keyTimes="{kt(0, .0001, kh, kh + .0005, back, back + .02, 1)}" dur="{T:.2f}s" repeatCount="indefinite"/></g>')
-        # hero laser bolt: from the fighter's nose to this enemy, angled in perspective
-        fx, fy = ship_x(kf * T), SY - 22
-        dx, dy = x - fx, y - fy
-        ang = math.degrees(math.atan2(dx, -dy))
-        o.append(f'<g opacity="0"><animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="{kt(0, kf, kf + .0005, kh, kh + .0005, 1)}" dur="{T:.2f}s" repeatCount="indefinite"/>'
-                 f'<animateTransform attributeName="transform" type="translate" values="{fx:.1f} {fy:.1f};{fx:.1f} {fy:.1f};{x:.1f} {y:.1f};{x:.1f} {y:.1f}" keyTimes="{kt(0, kf, kh, 1)}" dur="{T:.2f}s" repeatCount="indefinite"/>'
-                 f'<rect x="-1.1" y="0" width="2.2" height="12" rx="1.1" fill="url(#hb)" filter="url(#glow)" transform="rotate({ang:.1f})"/></g>')
-        # explosion: flash, fireball, ring
-        o.append(f'<circle cx="{x:.1f}" cy="{y:.1f}" r="0" fill="#ffd27a" opacity="0">'
-                 f'<animate attributeName="r" values="0;0;7;9;9" keyTimes="{kt(0, kh, kh + .12 / T, boom_end, 1)}" dur="{T:.2f}s" repeatCount="indefinite"/>'
-                 f'<animate attributeName="opacity" values="0;0;1;0;0" keyTimes="{kt(0, kh, kh + .05 / T, boom_end, 1)}" dur="{T:.2f}s" repeatCount="indefinite"/></circle>'
-                 f'<circle cx="{x:.1f}" cy="{y:.1f}" r="0" fill="none" stroke="{A}" stroke-width="1.4" opacity="0">'
-                 f'<animate attributeName="r" values="0;0;14;14" keyTimes="{kt(0, kh, boom_end, 1)}" dur="{T:.2f}s" repeatCount="indefinite"/>'
-                 f'<animate attributeName="opacity" values="0;0;.9;0;0" keyTimes="{kt(0, kh, kh + .03 / T, boom_end, 1)}" dur="{T:.2f}s" repeatCount="indefinite"/></circle>')
+        # explosion: one circle, a gradient gives it a hot core, fireball and shockwave rim
+        o.append(f'<circle cx="{x:.1f}" cy="{y:.1f}" r="0" fill="url(#boom)" opacity="0">'
+                 f'<animate attributeName="r" values="0;0;9;13;13" keyTimes="{kt(0, kh, kh + .12 / T, boom_end, 1)}" dur="{T:.2f}s" repeatCount="indefinite" calcMode="spline" keySplines="0 0 1 1;.2 .8 .4 1;.2 .6 .4 1;0 0 1 1"/>'
+                 f'<animate attributeName="opacity" values="0;0;1;0;0" keyTimes="{kt(0, kh, kh + .04 / T, boom_end, 1)}" dur="{T:.2f}s" repeatCount="indefinite"/></circle>')
 
     # return fire from the fleet: some enemies shoot at the fighter before they go down
     hits = []
@@ -225,9 +246,9 @@ def render(weeks, total, A):
         t_hit = t_fire + .45
         sx, tx = cx(c, r), ship_x(t_hit)
         f0, f1 = t_fire / T, t_hit / T
-        o.append(f'<line x1="0" y1="0" x2="{(tx - sx) * .06:.1f}" y2="9" stroke="url(#eb)" stroke-width="2" stroke-linecap="round" filter="url(#glow)" opacity="0">'
+        o.append(f'<g opacity="0"><line x1="0" y1="0" x2="{(tx - sx) * .06:.1f}" y2="9" stroke="url(#eb)" stroke-width="5" stroke-linecap="round" opacity=".3"/><line x1="0" y1="0" x2="{(tx - sx) * .06:.1f}" y2="9" stroke="url(#eb)" stroke-width="2" stroke-linecap="round"/>'
                  f'<animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="{kt(0, f0, f0 + .0005, f1, f1 + .0005, 1)}" dur="{T:.2f}s" repeatCount="indefinite"/>'
-                 f'<animateTransform attributeName="transform" type="translate" values="{sx:.1f} {cy(r):.1f};{sx:.1f} {cy(r):.1f};{tx:.1f} {SY - 26};{tx:.1f} {SY - 26}" keyTimes="{kt(0, f0, f1, 1)}" dur="{T:.2f}s" repeatCount="indefinite"/></line>')
+                 f'<animateTransform attributeName="transform" type="translate" values="{sx:.1f} {cy(r):.1f};{sx:.1f} {cy(r):.1f};{tx:.1f} {SY - 26};{tx:.1f} {SY - 26}" keyTimes="{kt(0, f0, f1, 1)}" dur="{T:.2f}s" repeatCount="indefinite"/></g>')
         hits.append(f1)
 
     # the fighter: flies in from below, sweeps, flies out, the fleet warps back in
@@ -243,8 +264,8 @@ def render(weeks, total, A):
         sh = (f'<circle r="25" fill="none" stroke="#8fd8ff" stroke-width="1.8" opacity="0">'
               f'<animate attributeName="opacity" values="{";".join(vals)}" keyTimes="{kt(*keys)}" dur="{T:.2f}s" repeatCount="indefinite"/></circle>'
               f'<circle r="25" fill="#8fd8ff" opacity="0"><animate attributeName="opacity" values="{";".join(v if v == "0" else ".12" for v in vals)}" keyTimes="{kt(*keys)}" dur="{T:.2f}s" repeatCount="indefinite"/></circle>')
-    o.append(f'<g><animateTransform attributeName="transform" type="translate" values="{xs}" keyTimes="{kt(0, start, end, end + .8 / T, 1)}" dur="{T:.2f}s" repeatCount="indefinite"/>'
-             f'<g><animateTransform attributeName="transform" type="translate" values="0 0;0 -3;0 0" dur="1.1s" repeatCount="indefinite"/><ellipse cy="20" rx="16" ry="9" fill="url(#engine)"/>{sh}<g><animateTransform attributeName="transform" type="rotate" values="-3;3;-3" dur="2.6s" repeatCount="indefinite"/>{hero_shape(A)}</g></g></g>')
+    o.append(f'<g><animateTransform attributeName="transform" type="translate" values="{xs}" keyTimes="{kt(0, start, end, end + .8 / T, 1)}" dur="{T:.2f}s" repeatCount="indefinite" calcMode="spline" keySplines=".2 .7 .4 1;0 0 1 1;.6 0 .8 .3;0 0 1 1"/>'
+             f'<g><animateTransform attributeName="transform" type="translate" values="0 0;0 -3;0 0" dur="1.6s" repeatCount="indefinite" calcMode="spline" keySplines=".42 0 .58 1;.42 0 .58 1"/><ellipse cy="20" rx="16" ry="9" fill="url(#engine)"/><g opacity="0"><animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="{kt(0, start, start + .002, end, end + .002, 1)}" dur="{T:.2f}s" repeatCount="indefinite"/>{"".join(f'<use href="#bolt"><animateTransform attributeName="transform" type="translate" values="0 -22;0 {GY - SY:.0f}" dur=".24s" begin="{b * .08:.2f}s" repeatCount="indefinite"/><animate attributeName="opacity" values="1;1;0" keyTimes="0;.85;1" dur=".24s" begin="{b * .08:.2f}s" repeatCount="indefinite"/></use>' for b in range(3))}</g>{sh}<g><animateTransform attributeName="transform" type="rotate" values="-3;3;-3" dur="2.6s" repeatCount="indefinite" calcMode="spline" keySplines=".42 0 .58 1;.42 0 .58 1"/>{hero_shape(A)}</g></g></g>')
     o.append('</g>')  # end of the shaking battle layer
 
     # warp-in flash for the respawning fleet

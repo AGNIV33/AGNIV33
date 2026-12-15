@@ -110,8 +110,8 @@ def countup(x, y, value, begin, size, fill, anchor="start", weight=800, suffix="
 
 
 def appear(inner, begin, dy=14):
-    return (f'<g opacity="0"><animate attributeName="opacity" from="0" to="1" begin="{begin:.2f}s" dur=".5s" fill="freeze"/>'
-            f'<animateTransform attributeName="transform" type="translate" from="0 {dy}" to="0 0" begin="{begin:.2f}s" dur=".5s" fill="freeze"/>{inner}</g>')
+    return (f'<g opacity="0"><animate attributeName="opacity" from="0" to="1" begin="{begin:.2f}s" dur=".5s" fill="freeze" calcMode="spline" keyTimes="0;1" keySplines=".2 .75 .3 1"/>'
+            f'<animateTransform attributeName="transform" type="translate" from="0 {dy}" to="0 0" begin="{begin:.2f}s" dur=".5s" fill="freeze" calcMode="spline" keyTimes="0;1" keySplines=".2 .75 .3 1"/>{inner}</g>')
 
 
 def render(d):
@@ -168,7 +168,7 @@ def render(d):
             col = f"hsl({hue:.0f},72%,{max(lt + shift, 6)}%)"
             flash = (f'<animate attributeName="fill" values="{col};{col};hsl({hue:.0f},100%,{min(lt + 38, 92)}%);{col};{col}" keyTimes="{kt}" dur="{LOOP}s" begin="{RIPPLE_START}s" repeatCount="indefinite"/>' if i == 0 else "")
             g.append(f'<polygon points="{f0}" fill="{col}">'
-                     f'<animate attributeName="points" from="{f0}" to="{f1}" begin="{begin:.2f}s" dur=".7s" fill="freeze"/>'
+                     f'<animate attributeName="points" from="{f0}" to="{f1}" begin="{begin:.2f}s" dur=".7s" fill="freeze" calcMode="spline" keyTimes="0;1" keySplines=".2 .75 .3 1"/>'
                      f'<animate attributeName="points" values="{f1};{f1};{f2};{f1};{f1}" keyTimes="{kt}" dur="{LOOP}s" begin="{RIPPLE_START}s" repeatCount="indefinite"/>{flash}</polygon>')
         o.append("".join(g))
         if date == d["peak"]["date"]:

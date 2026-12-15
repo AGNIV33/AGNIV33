@@ -3,9 +3,9 @@
   "name": "Agniv Sarkar",
   "accent": "#f0a04b",
   "roles": [
-    "Full-stack developer",
-    "Java developer",
-    "building AI tools"
+    "Full-stack AI developer",
+    "Business analyst",
+    "building AI tools & automation"
   ],
   "chips": [
     "Kolkata, India",
@@ -16,7 +16,7 @@
     "Top 10 at the DevSummit All India Hackathon.",
     "Learning PyTorch, TensorFlow, LLMs and RAG."
   ],
-  "about": "Full-stack and Java developer. I've interned at Conscious Creations (TourIQ pricing engine, AICP chatbot builder) and Diginique Techlabs, where I cut page load time by 50%. Lately I build AI desktop assistants and tools.",
+  "about": "Full-stack AI developer and business analyst. I've interned at Conscious Creations (TourIQ pricing engine, AICP chatbot builder) and Diginique Techlabs, where I cut page load time by 50%. Lately I build AI desktop assistants and tools.",
   "now": "building AI assistants and learning LLMs + RAG.",
   "links": [
     {
@@ -69,7 +69,6 @@
     "py",
     "js",
     "ts",
-    "java",
     "kotlin",
     "rust",
     "html",

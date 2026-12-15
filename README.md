@@ -1,9 +1,9 @@
 <p align="center">
-  <img src="assets/hero.svg" width="100%" alt="Agniv Sarkar. Full-stack developer / Java developer / building AI tools.">
+  <img src="assets/hero.svg" width="100%" alt="Agniv Sarkar. Full-stack AI developer / Business analyst / building AI tools &amp; automation.">
 </p>
 
 <p align="center">
-  <img src="assets/about.svg" width="100%" alt="I build efficient, scalable, user-friendly apps. Top 10 at the DevSummit All India Hackathon. Learning PyTorch, TensorFlow, LLMs and RAG. Full-stack and Java developer. I&#x27;ve interned at Conscious Creations (TourIQ pricing engine, AICP chatbot builder) and Diginique Techlabs, where I cut page load time by 50%. Lately I build AI desktop assistants and tools. Right now: building AI assistants and learning LLMs + RAG.">
+  <img src="assets/about.svg" width="100%" alt="I build efficient, scalable, user-friendly apps. Top 10 at the DevSummit All India Hackathon. Learning PyTorch, TensorFlow, LLMs and RAG. Full-stack AI developer and business analyst. I&#x27;ve interned at Conscious Creations (TourIQ pricing engine, AICP chatbot builder) and Diginique Techlabs, where I cut page load time by 50%. Lately I build AI desktop assistants and tools. Right now: building AI assistants and learning LLMs + RAG.">
 </p>
 
 <p align="center">
@@ -24,7 +24,7 @@
 </p>
 
 <p align="center">
-  <img src="assets/tools.svg" width="100%" alt="Tools I use: py, js, ts, java, kotlin, rust, html, css, react, nextjs, electron, nodejs, express, postgres, mongodb, mysql, supabase, firebase, pytorch, tensorflow, sklearn, opencv, git, github, githubactions, docker, kubernetes, gcp">
+  <img src="assets/tools.svg" width="100%" alt="Tools I use: py, js, ts, kotlin, rust, html, css, react, nextjs, electron, nodejs, express, postgres, mongodb, mysql, supabase, firebase, pytorch, tensorflow, sklearn, opencv, git, github, githubactions, docker, kubernetes, gcp">
 </p>
 
 <p align="center">
