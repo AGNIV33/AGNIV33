@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="assets/hero.svg?v=bdba1dd8" width="100%" alt="Agniv Sarkar. Full-stack AI developer / Business analyst / building AI tools &amp; automation.">
+  <img src="assets/hero.svg?v=1dcadcd6" width="100%" alt="Agniv Sarkar. Full-stack AI developer / Business analyst / building AI tools &amp; automation.">
 </p>
 
 <p align="center">
